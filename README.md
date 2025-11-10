@@ -55,5 +55,3 @@ cd Backend
 ## Полезное
 
 - При добавлении новых типов объектов расширьте `ALLOWED_FEATURE_TYPES` и whitelists в `ShapefileService`.
-
-Готово для `git init`/`git commit`. Удачной работы!
