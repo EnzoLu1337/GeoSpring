@@ -1,0 +1,35 @@
+body 
+{
+    font-family: Arial, sans-serif;
+    margin: 20px;
+} 
+#map 
+{
+    height: 1100px;
+    width: 100%;
+    margin-top: 20px;
+    border: 1px solid #ccc;
+}
+#chartContainer 
+{
+    height: 600px; 
+    width: 100%; 
+    overflow-x: auto;
+}
+.layer-control {
+    background: white;
+    padding: 10px;
+    border-radius: 5px;
+    box-shadow: 0 1px 5px rgba(0,0,0,0.4);
+}
+.layer-control-item 
+{
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 4px;
+}
+.layer-toggle 
+{
+    cursor: pointer;
+}

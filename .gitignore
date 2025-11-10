@@ -1,0 +1,20 @@
+.idea/
+.vscode/
+*.iml
+
+# OS/Editor noise
+.DS_Store
+Thumbs.db
+
+# Logs & local env
+*.log
+.env
+.env.*
+
+# Java / Maven
+Backend/target/
+Backend/.mvn/wrapper/maven-wrapper.jar
+
+# Frontend artifacts
+Frontend/node_modules/
+Frontend/dist/

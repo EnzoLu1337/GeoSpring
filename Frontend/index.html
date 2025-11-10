@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shapefile Viewer</title>
+
+    <!-- Стили -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="js/leaflet/leaflet.css" />
+    <link rel="stylesheet" href="styles/styles.css" />
+</head>
+<body class="bg-light">
+    <div class="container py-4">
+        <h1 class="mb-4 text-primary">Просмотрщик геоданных</h1>
+
+        <!-- Панель управления -->
+        <div class="card mb-4">
+            <div class="card-body">
+                <div class="row g-3 align-items-end">
+                    <!-- Загрузка файла -->
+                    <div class="col-md-4 col-lg-3">
+                        <label for="fileInput" class="form-label">1. Выберите ZIP:</label>
+                        <input type="file" class="form-control" id="fileInput" accept=".zip">
+                    </div>
+                    <!-- Выбор типа объекта -->
+                    <div class="col-md-3 col-lg-2">
+                        <label for="featureTypeSelect" class="form-label">2. Укажите тип:</label>
+                        <select id="featureTypeSelect" class="form-select">
+                            <option value="">-- Выберите --</option> <!-- Убедимся, что value пустой -->
+                            <option value="land_plot">Участок</option>
+                            <option value="water_channel">Канал</option>
+                            <!-- Добавьте другие типы -->
+                        </select>
+                    </div>
+                    <!-- Кнопка Загрузить -->
+                    <div class="col-md-2 col-lg-2">
+                        <button id="uploadButton" class="btn btn-success w-100" disabled>3. Загрузить</button> <!-- Кнопка добавлена, изначально выключена -->
+                    </div>
+                    <!-- Поиск -->
+                    <div class="col-md-3 col-lg-3">
+                        <label for="searchInput" class="form-label">Поиск:</label>
+                        <input type="text" class="form-control" id="searchInput" placeholder="Введите текст...">
+                    </div>
+                    <!-- Кнопка Рейтинг -->
+                    <div class="col-md-2">
+                        <div class="btn-group w-100"> <!-- Обертка для корректного отображения -->
+                            <button type="button" id="rankButtonBase" class="btn btn-primary w-100 dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false" disabled>
+                                Рейтинг
+                            </button>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" id="calculateRankButton" href="#">Рассчитать и показать</a></li>
+                                <li><a class="dropdown-item" id="showRankButton" href="#">Показать</a></li>
+                                <li><a class="dropdown-item" id="resetRankStyleButton" href="#">Сбросить стиль</a></li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li><a class="dropdown-item" id="resetRankDbButton" href="#">Сбросить рейтинг в БД</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Индикатор загрузки -->
+        <div id="loading" class="alert alert-info d-none" role="alert">
+            <div class="spinner-border spinner-border-sm" role="status"></div>
+            <span id="loadingText">Обработка данных...</span>
+        </div>
+
+        <!-- Сообщения -->
+        <div id="alertContainer"></div>
+
+        <!-- Карта -->
+        <div class="card position-relative">
+            <div class="card-body p-0">
+                <div id="map"></div>
+            </div>
+             <!-- Легенда рейтинга -->
+            <div id="rankingLegend" class="position-absolute bottom-0 start-0 p-2 bg-white bg-opacity-75 rounded m-2 d-none" style="z-index: 1000;">
+            <!-- Заменить содержимое #rankingLegend -->
+            <h6 class="mb-1">Рейтинг:</h6>
+            <div><span style="background-color: #ff0000; ..."></span> Низкий</div>
+            <div class="my-1" style="height: 10px; background: linear-gradient(to right, #ff0000, #ffff00, #00ff00);"></div> <!-- Градиент CSS -->
+            <div><span style="background-color: #00ff00; ..."></span> Высокий</div>
+            <div><span style="background-color: #cccccc; ..."></span> Нет данных</div>
+            </div>
+        </div>
+
+        <!-- График -->
+        <div class="card mt-4">
+            <div class="card-body">
+                <h5 class="card-title">Статистика свойств (последний слой)</h5>
+                <div id="chartContainer">
+                    <canvas id="propertyChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Скрипты -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/leaflet/leaflet.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="js/app.js"> </script>
+</body>
+</html>
